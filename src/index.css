@@ -3,6 +3,10 @@
   font-family: "Inter", sans-serif;
 }
 
+body {
+  background-color: #191a1b;
+}
+
 .app-container {
   position: relative;
   height: 100vh;
@@ -24,7 +28,7 @@
 
 .intro-section {
   height: 100%;
-  background: #191a1b;
+  background-image: linear-gradient(to bottom, #8a2be2, #191a1b);
   color: white;
   display: flex;
   flex-direction: column;
@@ -47,7 +51,6 @@
   animation-delay: 0.8s;
 }
 
-
 .intro-section>img {
   width: 400px;
 }
@@ -57,10 +60,12 @@
     transform: scale(1);
     opacity: 1;
   }
+
   50% {
     transform: scale(1.1);
     opacity: 0.9;
   }
+
   100% {
     transform: scale(1);
     opacity: 1;
@@ -72,34 +77,43 @@
   animation-delay: 1.8s;
 }
 
-.intro-section>button {
+.intro-section>button,
+.btn-div>button {
   font-family: inherit;
   font-size: 1.2rem;
   font-weight: 600;
-  color: white;
-  background-color: #8a2be2;
+  color: #ffffff;
+  background-image: linear-gradient(to bottom right, #8a2be2, #ff00ff);
   border: 3px solid rgb(113, 33, 187);
-  border-radius: 5px;
+  border-radius: 8px;
   padding: 10px 16px;
-
   transition: all ease 0.3s;
   animation-delay: 1s;
 }
 
-.intro-section>button:hover {
+.intro-section>button:hover,
+.btn-div>button:hover {
   cursor: pointer;
-  background-color: rgba(137, 43, 226, 0.6);
-  scale: 1.1;
+  background-image: linear-gradient(to right, #601e9e, rgb(164, 50, 164));
+  scale: 1.05;
 }
 
-.intro-section>button:active {
+.intro-section>button:active,
+.btn-div>button:active {
   box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
   scale: 0.95;
 }
 
 .home-section {
   height: 100vh;
-  background: white;
+  background-color: #191a1b;
+  background-image: url(./images/song-chef-logo.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position-x: 94%;
+  background-size: 30%;
+  background-position-y: 37%;
+  color: white;
   padding: 2rem;
   transform: translateY(100%);
   transition: transform 2s ease;
@@ -111,4 +125,26 @@
 
 .home-section.slide-in {
   transform: translateY(0);
+}
+
+.btn-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  gap: 50px;
+  margin-top: 50px;
+}
+
+.btn-div {
+  display: flex;
+  align-items: left;
+  justify-content: left;
+}
+
+.btn-div>button {
+  width: 400px;
+  height: 120px;
+  margin-right: 50px;
+  font-size: 2rem;
 }

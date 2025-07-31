@@ -27,8 +27,21 @@ export default function App() {
         <button className="fade-animation" onClick={handleClick}>Enter the Kitchen 👨‍🍳</button>
       </div>
       <div className={`home-section ${showHome ? "slide-in" : ""}`}>
-        <h1>Welcome to the Home Page</h1>
-        <p>This is the main content of the site.</p>
+        <div className="navbar">
+          
+        </div>
+        <h1>Welcome to the Kitchen</h1>
+        <h1>The Song Chef should recommend...</h1>
+        <div className="btn-container">
+          <div className="btn-div">
+            <button>Similar Songs</button>
+            <button>Similar Artists</button>
+          </div>
+          <div className="btn-div">
+            <button>Songs from a Genre</button>
+            <button>Songs Based on Your Mood</button>
+          </div>
+        </div>
       </div>
     </div>
   )
