@@ -27,10 +27,11 @@ export default function App() {
         <button className="fade-animation" onClick={handleClick}>Enter the Kitchen 👨‍🍳</button>
       </div>
       <div className={`home-section ${showHome ? "slide-in" : ""}`}>
-        <div className="navbar">
-          
+        <div className={`navbar ${showHome ? "fade-navbar" : ""}`}>
+          <img src={songChefLogo}></img>
+          <h2>The Song Chef</h2>
         </div>
-        <h1>Welcome to the Kitchen</h1>
+        <h1>Welcome to the Kitchen.</h1>
         <h1>The Song Chef should recommend...</h1>
         <div className="btn-container">
           <div className="btn-div">

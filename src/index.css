@@ -87,34 +87,59 @@ body {
   border: 3px solid rgb(113, 33, 187);
   border-radius: 8px;
   padding: 10px 16px;
-  transition: all ease 0.3s;
+  transition: all ease 0.1s;
   animation-delay: 1s;
 }
 
 .intro-section>button:hover,
 .btn-div>button:hover {
   cursor: pointer;
-  background-image: linear-gradient(to right, #601e9e, rgb(164, 50, 164));
-  scale: 1.05;
+  background-image: linear-gradient(to bottom right, #601e9e, rgb(164, 50, 164));
+  scale: 1.03;
 }
 
 .intro-section>button:active,
 .btn-div>button:active {
-  box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
-  scale: 0.95;
+  box-shadow: 3px 2px 22px 1px #8a2be2;
+  scale: 0.98;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  margin-bottom: 20px;
+  background-image: linear-gradient(to bottom right, #8a2be2, #ff00ff);
+  height: 80px;
+}
+
+.navbar>img {
+  width: 60px;
+  padding-left: 2rem;
+  padding-right: 15px;
+}
+
+.fade-navbar {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
+  animation-delay: 2s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
 }
 
 .home-section {
   height: 100vh;
   background-color: #191a1b;
-  background-image: url(./images/song-chef-logo.png);
+  background-image: url(./images/fork-and-knife.png);
   background-repeat: no-repeat;
-  background-size: contain;
-  background-position-x: 94%;
-  background-size: 30%;
-  background-position-y: 37%;
+  background-size: 35%;
+  background-position-x: 104%;
+  background-position-y: 78%;
   color: white;
-  padding: 2rem;
   transform: translateY(100%);
   transition: transform 2s ease;
   z-index: 1;
@@ -125,6 +150,11 @@ body {
 
 .home-section.slide-in {
   transform: translateY(0);
+}
+
+.home-section>h1,
+.btn-container {
+  padding-left: 2rem;
 }
 
 .btn-container {
@@ -147,4 +177,5 @@ body {
   height: 120px;
   margin-right: 50px;
   font-size: 2rem;
+  font-weight: 600;
 }
