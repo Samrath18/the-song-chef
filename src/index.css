@@ -87,7 +87,7 @@ body {
   font-weight: 600;
   color: #fff;
   background-image: linear-gradient(to bottom right, #8a2be2, #ff00ff);
-  border: 3px solid rgb(113, 33, 187);
+  border: 3px solid #7121bb;
   border-radius: 8px;
   padding: 10px 16px;
   transition: all ease 0.1s;
@@ -222,13 +222,20 @@ body {
   margin-left: 14.7rem;
 }
 
-.search-section>form>div {
+.autocomplete-wrapper {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: 3.5rem;
+  position: relative;
+  width: 100%;
 }
 
-.search-section>form>div>input {
+.input-wrapper {
+  position: relative;
+  width: 600px;
+}
+
+.input-wrapper>input {
   padding: 12px 16px;
   border: 3px solid #8a2be2;
   border-radius: 5px;
@@ -236,4 +243,30 @@ body {
   color: white;
   width: 600px;
   font: inherit;
+}
+
+.autocomplete-list {
+  position: absolute;
+  width: 635px;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-image: linear-gradient(to bottom right, #8a2be2, #ff00ff);
+  border: 3px solid #7121bb;
+  border-radius: 5px;
+  border-top: none;
+  overflow-y: auto;
+  z-index: 10;
+  box-shadow: 1px 1px 20px 1px #8a2be2;
+}
+
+.autocomplete-item {
+  padding: 0.5rem 1rem;
+  border-bottom: 0.1px solid #cccccc;
+  cursor: pointer;
+  color: white;
+}
+
+.autocomplete-item:hover {
+  background-color: #7626c1;
 }

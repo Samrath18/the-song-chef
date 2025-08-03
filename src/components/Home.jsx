@@ -1,4 +1,4 @@
-export default function Intro(props) {
+export default function Home(props) {
         
     return (
         <div className={`home-section ${props.page === "home" ? "slide-in" : props.page === "search" ? "slide-up" : ""}`}>
@@ -11,7 +11,7 @@ export default function Intro(props) {
             <div className="btn-container">
                 <div className="btn-div">
                     <button onClick={() => props.onClick(1)}>Similar Songs</button>
-                    <button onClick={() => props.onClick(2)}>Similar Artists</button>
+                    <button onClick={() => props.onClick(2)}>Songs from an Artist</button>
                 </div>
                 <div className="btn-div">
                     <button onClick={() => props.onClick(3)}>Songs from a Genre</button>
