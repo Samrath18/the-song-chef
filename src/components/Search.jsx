@@ -2,6 +2,9 @@ import { useState, useEffect } from "react"
 
 export default function Search(props) {
     let label = ""
+    const [input, setInput] = useState("")
+    const [suggestions, setSuggestions] = useState([])
+    const [skipSuggestions, setSkipSuggestions] = useState(false)
 
     if (props.selection === 1) {
         label = "Enter a song:"
@@ -16,12 +19,8 @@ export default function Search(props) {
         label = "Enter your mood:"
     }
 
-    const [input, setInput] = useState("");
-    const [suggestions, setSuggestions] = useState([])
-    const [skipSuggestions, setSkipSuggestions] = useState(false);
-
     useEffect(() => {
-        if (skipSuggestions || input.length < 2) return;
+        if (skipSuggestions || input.length < 2) return
 
         let type = ""
         if (props.selection === 1) type = "track"
@@ -34,9 +33,24 @@ export default function Search(props) {
             .then(data => {
                 const unique = Array.from(new Set(data.results || []))
                 setSuggestions(unique)
-                setSkipSuggestions(false);
+                setSkipSuggestions(false)
             })
     }, [input, props.selection])
+
+    function getSongs(formData) {
+        let type = ""
+        if (props.selection === 1) type = "track"
+        else if (props.selection === 2) type = "artist"
+        else if (props.selection === 3) type = "genre"
+        else if (props.selection === 4) type = "mood"
+
+        const search = formData.get("search")
+        fetch(`http://localhost:3001/ai/getsongs?input=${search}&type=${type}`)
+            .then(res => res.json())
+            .then(data => {
+                console.log(data)
+            })
+    }
 
     return (
         <div className={`search-section ${props.page === "search" ? "slide-in" : ""}`}>
@@ -45,8 +59,8 @@ export default function Search(props) {
                 <h2>The Song Chef</h2>
             </div>
             <button className="back-btn" onClick={() => {
-                setInput("");
-                setSuggestions([]);
+                setInput("")
+                setSuggestions([])
                 props.onClick()
             }}>Back</button>
             <form>
@@ -62,7 +76,6 @@ export default function Search(props) {
                                 setInput(e.target.value)
                                 setSkipSuggestions(false)
                             }}
-                            autoComplete="off"
                         />
 
                         {suggestions.length > 0 && (
@@ -73,8 +86,8 @@ export default function Search(props) {
                                         className="autocomplete-item"
                                         onClick={() => {
                                             setInput(item)
-                                            setSuggestions([]) // clear dropdown
-                                            setSkipSuggestions(true);
+                                            setSuggestions([])
+                                            setSkipSuggestions(true)
                                         }}
                                     >
                                         {item}
@@ -83,7 +96,7 @@ export default function Search(props) {
                             </div>
                         )}
                     </div>
-                    <button type="submit">Get songs</button>
+                    <button formAction={getSongs}>Get songs</button>
                 </div>
             </form>
         </div>

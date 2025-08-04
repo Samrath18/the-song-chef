@@ -49,25 +49,22 @@ body {
   transform: translateY(-100%) !important;
 }
 
-.intro-section>h1 {
+.intro-section > h1 {
   font-size: 2.4rem;
   margin-top: -60px;
   margin-bottom: -10px;
   animation-delay: 0.8s;
 }
 
-.intro-section>img {
+.intro-section > img {
   width: 400px;
 }
 
 @keyframes pulse {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: scale(1);
     opacity: 1;
   }
-
   50% {
     transform: scale(1.1);
     opacity: 0.9;
@@ -79,10 +76,10 @@ body {
   animation-delay: 1.8s;
 }
 
-.intro-section>button,
-.btn-div>button,
-.search-section>button,
-.search-section>form>div>button {
+.intro-section > button,
+.btn-div > button,
+.search-section > button,
+.search-section > form > div > button {
   font-size: 1.2rem;
   font-weight: 600;
   color: #fff;
@@ -94,23 +91,24 @@ body {
   animation-delay: 1s;
 }
 
-.intro-section>button:hover,
-.btn-div>button:hover,
-.search-section>button:hover,
-.search-section>form>div>button:hover {
+.intro-section > button:hover,
+.btn-div > button:hover,
+.search-section > button:hover,
+.search-section > form > div > button:hover {
   cursor: pointer;
   background-image: linear-gradient(to bottom right, #601e9e, rgb(164, 50, 164));
   scale: 1.03;
 }
 
-.intro-section>button:active,
-.btn-div>button:active,
-.search-section>button:active,
-.search-section>form>div>button:active {
+.intro-section > button:active,
+.btn-div > button:active,
+.search-section > button:active,
+.search-section > form > div > button:active {
   box-shadow: 3px 2px 22px 1px #8a2be2;
   scale: 0.98;
 }
 
+/* Navbar */
 .navbar {
   display: flex;
   align-items: center;
@@ -121,7 +119,7 @@ body {
   box-shadow: 0 2px 8px #8a2be2;
 }
 
-.navbar>img {
+.navbar > img {
   width: 60px;
   padding: 0 15px 0 2rem;
 }
@@ -150,7 +148,6 @@ body {
 }
 
 .home-section {
-  background-color: #191a1b;
   background: #191a1b url(./images/fork-and-knife.png) no-repeat 104% 78%;
   background-size: 35%;
   color: white;
@@ -163,7 +160,8 @@ body {
   transform: translateY(0) !important;
 }
 
-.home-section> :not(.navbar) {
+.home-section > :not(.navbar),
+.search-section > :not(.navbar) {
   margin-left: 2rem;
 }
 
@@ -182,7 +180,7 @@ body {
   align-items: left;
 }
 
-.btn-div>button {
+.btn-div > button {
   width: 400px;
   height: 120px;
   margin-right: 50px;
@@ -196,16 +194,12 @@ body {
   z-index: 1;
 }
 
-.search-section> :not(.navbar) {
-  margin-left: 2rem;
-}
-
 .back-btn {
   margin-top: 2rem;
   display: flex;
 }
 
-.search-section>form {
+.search-section > form {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -214,7 +208,7 @@ body {
   gap: 0.4rem;
 }
 
-.search-section>form>label {
+.search-section > form > label {
   font-size: 1.5rem;
   font-weight: 600;
   display: block;
@@ -235,7 +229,7 @@ body {
   width: 600px;
 }
 
-.input-wrapper>input {
+.input-wrapper > input {
   padding: 12px 16px;
   border: 3px solid #8a2be2;
   border-radius: 5px;
