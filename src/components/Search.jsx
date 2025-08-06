@@ -22,19 +22,32 @@ export default function Search(props) {
     useEffect(() => {
         if (skipSuggestions || input.length < 2) return
 
-        let type = ""
-        if (props.selection === 1) type = "track"
-        else if (props.selection === 2) type = "artist"
-        else if (props.selection === 3) type = "genre"
-        else if (props.selection === 4) type = "mood"
+        const timeout = setTimeout(() => {
+            let type = ""
+            if (props.selection === 1) type = "track"
+            else if (props.selection === 2) type = "artist"
+            else if (props.selection === 3) type = "genre"
+            else if (props.selection === 4) type = "mood"
 
-        fetch(`http://localhost:3001/api/autocomplete?q=${input}&type=${type}`)
-            .then(res => res.json())
-            .then(data => {
-                const unique = Array.from(new Set(data.results || []))
-                setSuggestions(unique)
-                setSkipSuggestions(false)
-            })
+            const encodedInput = encodeURIComponent(input)
+
+            fetch(`http://localhost:3001/spotifyapi/autocomplete?q=${encodedInput}&type=${type}`)
+                .then(res => res.json())
+                .then(data => {
+                    const unique = Array.from(new Set(data.results || []))
+                    if (unique.length > 0) {
+                        setSuggestions(unique);
+                    } else {
+                        setSuggestions(["No Results"]);
+                    }
+                    setSkipSuggestions(false)
+                })
+                .catch(err => {
+                    console.error("Autocomplete error:", err)
+                })
+        }, 300)
+
+        return () => clearTimeout(timeout)
     }, [input, props.selection])
 
     function getSongs(formData) {
@@ -47,13 +60,44 @@ export default function Search(props) {
         const search = formData.get("search")
         fetch(`http://localhost:3001/ai/getsongs?input=${search}&type=${type}`)
             .then(res => res.json())
-            .then(data => {
-                console.log(data)
+            .then(async data => {
+                const fetchPromises = data.results.map(async pair => {
+                    let cleanedArtist = ""
+
+                    if (pair.artist) {
+                        cleanedArtist = pair.artist.replace(/[\(\[\{]?(ft\.?|feat\.?|featuring).*$/gi, "").trim()
+                    }
+                    try {
+                        const res = await fetch(`http://localhost:3001/api/getlinks?song=${pair.song}&artist=${cleanedArtist}`)
+                        if (!res.ok) {
+                            console.warn(`Skipping: No match for "${pair.song}" by "${cleanedArtist}"`)
+                            return null
+                        }
+
+                        const linkData = await res.json()
+                        if (!linkData.results || !linkData.results.link) {
+                            console.warn(`Skipping: Incomplete data for "${pair.song}" by "${cleanedArtist}"`)
+                            return null
+                        }
+
+                        return {
+                            song: linkData.results.songName,
+                            artist: linkData.results.artistName,
+                            link: linkData.results.link
+                        }
+                    }
+                    catch (err) {
+                        console.error("Error fetching track info:", err)
+                        return null
+                    }
+                })
+                const finalResults = (await Promise.all(fetchPromises)).filter(Boolean)
+                props.handleGetSongs(finalResults)
             })
     }
 
     return (
-        <div className={`search-section ${props.page === "search" ? "slide-in" : ""}`}>
+        <>
             <div className={`navbar ${props.page === "search" ? "fade-in-navbar" : "fade-out-navbar"}`}>
                 <img src={props.songChefLogo}></img>
                 <h2>The Song Chef</h2>
@@ -99,6 +143,6 @@ export default function Search(props) {
                     <button formAction={getSongs}>Get songs</button>
                 </div>
             </form>
-        </div>
+        </>
     )
 } 

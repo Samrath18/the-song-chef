@@ -28,7 +28,8 @@ body {
 
 .intro-section,
 .home-section,
-.search-section {
+.search-section,
+.results-section {
   height: 100vh;
   width: 100%;
   position: absolute;
@@ -108,7 +109,6 @@ body {
   scale: 0.98;
 }
 
-/* Navbar */
 .navbar {
   display: flex;
   align-items: center;
