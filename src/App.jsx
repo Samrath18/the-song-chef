@@ -17,6 +17,10 @@ export default function App() {
     console.log(arr)
   }
 
+  function hideResults() {
+    setShowResults(false)
+  }
+
   return (
     <div className="app-container">
       <Intro page={page} songChefLogo={songChefLogo} onClick={() => setPage("home")} />
@@ -25,11 +29,19 @@ export default function App() {
         setSelection(num)
       }} />
       <div className={`search-section ${page === "search" ? "slide-in" : ""}`}>
-        <Search page={page} selection={selection} songChefLogo={songChefLogo} handleGetSongs={handleGetSongs} onClick={() => setPage("home")} />
+        <Search
+          page={page}
+          selection={selection}
+          songChefLogo={songChefLogo}
+          handleGetSongs={handleGetSongs}
+          hideResults={hideResults}
+          onClick={() => setPage("home")} />
 
-        {showResults && resultsContent.map(({ song, artist, link }, index) => (
-          <Results key={index} song={song} artist={artist} link={link} />
-        ))}
+        <div className="results-grid">
+          {showResults && resultsContent.map(({ song, artist, link, albumCover }, index) => (
+            <Results key={index} song={song} artist={artist} link={link} albumCover={albumCover}/>
+          ))}
+        </div>
       </div>
     </div>
   )

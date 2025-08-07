@@ -48,9 +48,10 @@ export default function Search(props) {
         }, 300)
 
         return () => clearTimeout(timeout)
-    }, [input, props.selection])
+    }, [input, skipSuggestions, props.selection])
 
     function getSongs(formData) {
+        setSuggestions([])
         let type = ""
         if (props.selection === 1) type = "track"
         else if (props.selection === 2) type = "artist"
@@ -68,7 +69,7 @@ export default function Search(props) {
                         cleanedArtist = pair.artist.replace(/[\(\[\{]?(ft\.?|feat\.?|featuring).*$/gi, "").trim()
                     }
                     try {
-                        const res = await fetch(`http://localhost:3001/api/getlinks?song=${pair.song}&artist=${cleanedArtist}`)
+                        const res = await fetch(`http://localhost:3001/api/getinfo?song=${pair.song}&artist=${cleanedArtist}`)
                         if (!res.ok) {
                             console.warn(`Skipping: No match for "${pair.song}" by "${cleanedArtist}"`)
                             return null
@@ -83,7 +84,8 @@ export default function Search(props) {
                         return {
                             song: linkData.results.songName,
                             artist: linkData.results.artistName,
-                            link: linkData.results.link
+                            link: linkData.results.link,
+                            albumCover: linkData.results.albumCover
                         }
                     }
                     catch (err) {
@@ -106,6 +108,7 @@ export default function Search(props) {
                 setInput("")
                 setSuggestions([])
                 props.onClick()
+                props.hideResults()
             }}>Back</button>
             <form>
                 <label htmlFor="search">{label}</label>

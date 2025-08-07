@@ -28,8 +28,7 @@ body {
 
 .intro-section,
 .home-section,
-.search-section,
-.results-section {
+.search-section {
   height: 100vh;
   width: 100%;
   position: absolute;
@@ -50,22 +49,25 @@ body {
   transform: translateY(-100%) !important;
 }
 
-.intro-section > h1 {
+.intro-section>h1 {
   font-size: 2.4rem;
   margin-top: -60px;
   margin-bottom: -10px;
   animation-delay: 0.8s;
 }
 
-.intro-section > img {
+.intro-section>img {
   width: 400px;
 }
 
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     opacity: 1;
   }
+
   50% {
     transform: scale(1.1);
     opacity: 0.9;
@@ -77,10 +79,10 @@ body {
   animation-delay: 1.8s;
 }
 
-.intro-section > button,
-.btn-div > button,
-.search-section > button,
-.search-section > form > div > button {
+.intro-section>button,
+.btn-div>button,
+.search-section>button,
+.search-section>form>div>button {
   font-size: 1.2rem;
   font-weight: 600;
   color: #fff;
@@ -92,19 +94,40 @@ body {
   animation-delay: 1s;
 }
 
-.intro-section > button:hover,
-.btn-div > button:hover,
-.search-section > button:hover,
-.search-section > form > div > button:hover {
+.spotify-btn {
+  font-size: .5rem;
+  font-weight: 600;
+  width: 25px;
+  color: #fff;
+  background-color: #ffffff;
+  border: 1px solid #7121bb;
+  border-radius: 100px;
+  padding: 5px 7px;
+  transition: background-image ease 2s;
+  margin-left: -3px;
+  margin-bottom: -2px;
+  margin-top: 10px;
+}
+
+.intro-section>button:hover,
+.btn-div>button:hover,
+.search-section>button:hover,
+.search-section>form>div>button:hover {
   cursor: pointer;
   background-image: linear-gradient(to bottom right, #601e9e, rgb(164, 50, 164));
   scale: 1.03;
 }
 
-.intro-section > button:active,
-.btn-div > button:active,
-.search-section > button:active,
-.search-section > form > div > button:active {
+.spotify-btn:hover {
+  cursor: pointer;
+  background-image: linear-gradient(to bottom right, #601e9e, rgb(164, 50, 164));
+}
+
+.intro-section>button:active,
+.btn-div>button:active,
+.search-section>button:active,
+.search-section>form>div>button:active,
+.spotify-btn:active {
   box-shadow: 3px 2px 22px 1px #8a2be2;
   scale: 0.98;
 }
@@ -119,7 +142,7 @@ body {
   box-shadow: 0 2px 8px #8a2be2;
 }
 
-.navbar > img {
+.navbar>img {
   width: 60px;
   padding: 0 15px 0 2rem;
 }
@@ -160,8 +183,8 @@ body {
   transform: translateY(0) !important;
 }
 
-.home-section > :not(.navbar),
-.search-section > :not(.navbar) {
+.home-section> :not(.navbar),
+.search-section> :not(.navbar, .results-grid) {
   margin-left: 2rem;
 }
 
@@ -180,7 +203,7 @@ body {
   align-items: left;
 }
 
-.btn-div > button {
+.btn-div>button {
   width: 400px;
   height: 120px;
   margin-right: 50px;
@@ -199,21 +222,22 @@ body {
   display: flex;
 }
 
-.search-section > form {
+.search-section>form {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-top: 5rem;
+  margin-top: 1rem;
   gap: 0.4rem;
 }
 
-.search-section > form > label {
+.search-section>form>label {
   font-size: 1.5rem;
   font-weight: 600;
   display: block;
   align-self: flex-start;
   margin-left: 14.7rem;
+  cursor: pointer;
 }
 
 .autocomplete-wrapper {
@@ -229,7 +253,7 @@ body {
   width: 600px;
 }
 
-.input-wrapper > input {
+.input-wrapper>input {
   padding: 12px 16px;
   border: 3px solid #8a2be2;
   border-radius: 5px;
@@ -263,4 +287,55 @@ body {
 
 .autocomplete-item:hover {
   background-color: #7626c1;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 2rem;
+  margin-top: 1rem;
+}
+
+.result-block {
+  color: #fff;
+  background-color: #191a1b;
+  border: 3px solid #7121bb;
+  border-radius: 8px;
+  padding: 10px 16px;
+  transition: all ease 0.8s;
+  display: flex;
+  justify-content: space-between
+}
+
+.result-block:hover {
+  scale: 1.1;
+}
+
+.result-text {
+  display: flex;
+  flex-direction: column;
+  margin-right: 10px;
+}
+
+.result-artist-name {
+  color: #ececec;
+  margin-top: 10px;
+  font-size: 0.7rem;
+}
+
+.result-song-name {
+  width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-text>a {
+  margin-top: auto;
+}
+
+.album-cover {
+  width: 100px;
+  height: 100px;
 }
